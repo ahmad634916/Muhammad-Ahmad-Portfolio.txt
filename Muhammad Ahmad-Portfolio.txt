@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Muhammad Ahmad — Advanced Portfolio</title>
+  <meta name="description" content="Muhammad Ahmad — Software Engineering student & web developer. Portfolio with interactive projects, CV download, contact form and theme toggle." />
+  <style>
+    /* ========== Variables & Reset ========== */
+    :root{
+      --bg-900:#071427; --bg-800:#0b1220; --panel:rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.03);
+      --accent:#7c3aed; --accent-2:#06b6d4; --muted:#9aa4b2; --glass-2: rgba(255,255,255,0.02);
+      --success:#10b981; --danger:#ef4444;
+      --fw-regular: 400; --fw-600:600;
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial;
+      background: linear-gradient(180deg,var(--bg-900) 0%, var(--bg-800) 100%);
+      color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    /* ========== Layout ========== */
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:20px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    header{display:flex;gap:18px;align-items:center}
+
+    .avatar{width:150px;height:150px;border-radius:16px;overflow:hidden;flex:0 0 150px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .hero-title{font-size:22px;font-weight:700}
+    .role{color:var(--muted);margin-top:6px}
+    .meta{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* Actions */
+    .actions{margin-left:auto;display:flex;gap:8px}
+    .btn{background:var(--accent);border:none;color:white;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    /* Top quick stats */
+    .top-stats{display:flex;gap:10px;margin-top:14px}
+    .stat{background:var(--panel);padding:10px 12px;border-radius:12px;flex:1;font-weight:700;color:#e6eef6}
+    .stat small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .panel{background:var(--panel);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .skill-item{display:flex;flex-direction:column;gap:6px}
+    .skill-row{display:flex;justify-content:space-between;align-items:center}
+    .skill-name{color:var(--muted);font-size:13px}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:8px;transition:width 800ms cubic-bezier(.2,.9,.3,1)}
+
+    /* Projects */
+    .projects{display:flex;flex-direction:column;gap:12px}
+    .project{display:grid;grid-template-columns:1fr 320px;gap:12px;align-items:center}
+    .proj-meta h4{margin-bottom:6px}
+    .proj-meta p{color:var(--muted);font-size:13px}
+    .proj-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px}
+
+    iframe.demo{width:100%;height:260px;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+
+    /* Contact */
+    form{display:flex;flex-direction:column;gap:8px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:#e6eef6}
+    input::placeholder,textarea::placeholder{color:rgba(230,238,246,0.45)}
+    .row{display:flex;gap:8px}
+    .row .col{flex:1}
+
+    /* Footer */
+    footer{margin-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+
+    /* Small screens */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .project{grid-template-columns:1fr}
+      .avatar{width:120px;height:120px;flex:0 0 120px}
+      iframe.demo{height:200px}
+    }
+
+    /* Animations */
+    .fade-in{opacity:0;transform:translateY(6px);animation:fadeUp .7s forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* Theme toggle */
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+    /* Floating quick contact */
+    .float-contact{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,var(--accent),var(--accent-2));padding:12px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.45);display:flex;gap:10px;align-items:center}
+    .float-contact a{color:white;font-weight:700;text-decoration:none}
+
+    /* nice focus states */
+    :focus{outline:2px solid rgba(124,58,237,0.14);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="fade-in" style="--delay:0.05s">
+        <div class="avatar" title="Muhammad Ahmad's photo">
+          <img src="Screenshot (131).png" alt="Muhammad Ahmad">
+        </div>
+        <div>
+          <div class="hero-title">Muhammad Ahmad</div>
+          <div class="role">Software Engineering student • Front-end & Web Developer</div>
+          <div class="meta">Email: <strong>wwwahmadmughal@gmail.com</strong> • Location: Pakistan</div>
+          <div class="meta">I build user-friendly web apps and clean interfaces. Currently learning React & backend development.</div>
+          <div class="top-stats" style="margin-top:12px">
+          
+            <div class="stat"><small>Projects</small> 3</div>
+            <div class="stat"><small>Internships</small> 0</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="downloadCV"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.95"><path d="M12 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 7l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 21H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Download CV</button>
+          <button class="btn secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+          <div class="theme-toggle" id="themeToggle" title="Toggle theme">🌙<small style="color:var(--muted)">Theme</small></div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <main>
+          <section class="panel fade-in" style="animation-delay:0.08s">
+            <h3>About Me</h3>
+            <p style="color:var(--muted);margin-top:8px">I am Muhammad Ahmad, a motivated Software Engineering student who builds practical and user-friendly web applications. I enjoy learning new technologies and turning ideas into working projects. My core skills include front-end development using HTML, CSS and JavaScript. I'm improving my React and backend skills to create full-stack applications.</p>
+
+            <div style="margin-top:12px">
+              <h4 style="margin-bottom:8px">Skills</h4>
+              <div class="skills">
+                <div class="skill-item">
+                  <div class="skill-row"><div class="skill-name">HTML &amp; Accessibility</div><div class="skill-name">95%</div></div>
+                  <div class="bar"><i style="width:95%"></i></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-row"><div class="skill-name">CSS (Layout / Responsive)</div><div class="skill-name">90%</div></div>
+                  <div class="bar"><i style="width:90%"></i></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-row"><div class="skill-name">JavaScript (ES6+)</div><div class="skill-name">75%</div></div>
+                  <div class="bar"><i style="width:82%"></i></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-row"><div class="skill-name">Database(PostgreSQL)</div><div class="skill-name">85%</div></div>
+                  <div class="bar"><i style="width:82%"></i></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-row"><div class="skill-name">Git&Github</div><div class="skill-name">85%</div></div>
+                  <div class="bar"><i style="width:82%"></i></div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-row"><div class="skill-name">Database(MySQL)</div><div class="skill-name">85%</div></div>
+                  <div class="bar"><i style="width:55%"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See Projects</button>
+              <button class="btn secondary" onclick="downloadCV()">Download CV</button>
+            </div>
+
+          </section>
+
+          <section class="panel fade-in" id="projects" style="margin-top:12px;animation-delay:0.12s">
+            <h3>Projects</h3>
+            <div class="projects">
+
+              <article class="project panel">
+                <div class="proj-meta">
+                  <h4>Interactive Currency Converter</h4>
+                  <p class="muted">A small demo that uses exchangerate API with offline fallback rates. Responsive and accessible.</p>
+                  <div class="proj-tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">API</span></div>
+                </div>
+                <div>
+                  <iframe class="demo" sandbox="allow-scripts allow-forms" srcdoc="<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font-family:Inter,Arial;background:#0f1724;color:#e6eef6;padding:12px}label{display:block;margin:6px 0}input,select,button{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#e6eef6}#result{margin-top:10px;font-weight:700}</style></head><body><label>Amount <input id='a' type='number' value='1' min='0'></label><label>From <select id='f'><option>USD</option><option>EUR</option><option>PKR</option><option>INR</option></select></label><label>To <select id='t'><option>PKR</option><option>USD</option><option>EUR</option><option>INR</option></select></label><button id='go'>Convert</button><div id='result'>—</div><script>const fb={USD:1,EUR:0.92,PKR:285,INR:83.5};async function conv(){let a=Number(document.getElementById('a').value);let f=document.getElementById('f').value;let t=document.getElementById('t').value;try{let r=await fetch('https://api.exchangerate.host/latest?base='+f);let j=await r.json();let rate=j.rates[t];document.getElementById('result').textContent=(a*rate).toFixed(4)+' '+t;}catch(e){let val=a/fb[f]*fb[t];document.getElementById('result').textContent=val.toFixed(4)+' '+t+' (offline)';}}document.getElementById('go').onclick=conv;</script></body></html>"></iframe>
+                </div>
+              </article>
+
+              <article class="project panel">
+                <div class="proj-meta">
+                  <h4>Rock • Paper • Scissors Game</h4>
+                  <p class="muted">Simple animated game to practice DOM, event handling and game logic. Score persists in session.</p>
+                  <div class="proj-tags"><span class="tag">JavaScript</span><span class="tag">DOM</span><span class="tag">UX</span></div>
+                </div>
+                <div>
+                  <iframe class="demo" sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font-family:Inter,Arial;background:#0f1724;color:#e6eef6;padding:12px}#hands{display:flex;gap:8px}#hands div{font-size:48px;width:90px;height:90px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.03);border-radius:8px}button{padding:8px;border-radius:8px;margin-top:8px}</style></head><body><div id='hands'><div id='player'>—</div><div id='comp'>—</div></div><div><button onclick="play('rock')">✊ Rock</button><button onclick="play('paper')">✋ Paper</button><button onclick="play('scissors')">✌️ Scissors</button></div><div id='res' style='margin-top:8px'></div><script>const ch=['rock','paper','scissors'];const em={rock:'✊',paper:'✋',scissors:'✌️'};function decide(p,c){if(p===c)return'draw';if((p==='rock'&&c==='scissors')||(p==='paper'&&c==='rock')||(p==='scissors'&&c==='paper'))return'win';return'lose'}function play(p){let c=ch[Math.floor(Math.random()*3)];document.getElementById('player').textContent=em[p];document.getElementById('comp').textContent=em[c];let o=decide(p,c);document.getElementById('res').textContent=o==='draw'?'Draw': o==='win'?'You win!':'You lose!';}</script></body></html>"></iframe>
+                </div>
+              </article>
+
+              <article class="project panel">
+                <div class="proj-meta">
+                  <h4>Fictional Air Battle (Visualizer)</h4>
+                  <p class="muted">An arcade-style canvas visualization (educational demo). Neutral & fictional.</p>
+                  <div class="proj-tags"><span class="tag">Canvas</span><span class="tag">Animation</span></div>
+                </div>
+                <div>
+                  <iframe class="demo" sandbox="allow-scripts" srcdoc="<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>html,body{height:100%;margin:0;background:#071427}canvas{width:100%;height:220px;display:block}</style></head><body><canvas id='c' width='700' height='300'></canvas><script>const c=document.getElementById('c');const ctx=c.getContext('2d');let t=0;function loop(){t+=0.02;ctx.fillStyle='#071427';ctx.fillRect(0,0,c.width,c.height);for(let i=0;i<8;i++){ctx.fillStyle='rgba(124,58,237,'+ (0.6*Math.abs(Math.sin(t+i)) )+')';ctx.fillRect(20+i*80,60+Math.sin(t+i)*20,60,20)}requestAnimationFrame(loop)}loop();</script></body></html>"></iframe>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <section class="panel fade-in" style="margin-top:12px;animation-delay:0.18s">
+            <h3>Experience & Education</h3>
+            <p class="muted" style="margin-top:8px">Bachelor of Software Engineering (in progress). Worked on freelance mini-projects, university assignments and personal experiments in front-end development.</p>
+            <ul style="margin-top:8px;color:var(--muted)">
+              <li>UI/UX mockups and landing pages</li>
+              <li>Interactive JavaScript demos and small games</li>
+              <li>Database basics: MySQL / PostgreSQL</li>
+            </ul>
+          </section>
+
+        </main>
+
+        <aside>
+          <div class="panel fade-in" style="animation-delay:0.10s">
+            <h3>Contact</h3>
+            <form id="contact">
+              <input type="text" id="name" placeholder="Your name" required>
+              <input type="email" id="email" placeholder="Email address" required>
+              <textarea id="message" rows="5" placeholder="Message (no spam)" required></textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn" type="button" id="sendBtn">Send Message</button>
+                <button class="btn secondary" type="button" onclick="downloadCV()">Download CV</button>
+              </div>
+              <div id="contactStatus" class="muted" style="margin-top:8px"></div>
+            </form>
+          </div>
+
+          <div class="panel fade-in" style="margin-top:12px;animation-delay:0.12s">
+            <h3>Quick Info</h3>
+            <p class="muted"><strong>Field:</strong> Software Engineering</p>
+            <p class="muted"><strong>Education:</strong> Bachelor (in progress)</p>
+            <p class="muted"><strong>Interests:</strong> Web development, UI/UX, algorithms</p>
+          </div>
+
+          <div class="panel fade-in" style="margin-top:12px;animation-delay:0.14s">
+            <h3>Tools</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+              <div class="tag">HTML</div><div class="tag">CSS</div><div class="tag">JavaScript</div><div class="tag">React (learning)</div><div class="tag">PostgreSQL</div><div class="tag">Git</div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+      <footer>
+        <div>© Muhammad Ahmad • Built with HTML/CSS/JS</div>
+        <div class="muted">Made with ❤️ — Single-file portfolio</div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="float-contact" role="region" aria-label="Quick contact">
+    <div style="font-weight:800">Let's talk</div>
+    <a href="#contact">Message</a>
+  </div>
+
+<script>
+  // ========== Interactions ==========
+  function downloadCV(){
+    const url = 'd7f2023f-9178-41f3-b695-399b93fe5ac4.png';
+    const a = document.createElement('a'); a.href = url; a.download = 'Muhammad_Ahmad_CV.png'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // Theme toggle (light/dark mock) — simple class toggle for demonstration
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    if (document.documentElement.hasAttribute('data-theme')) {
+      document.documentElement.removeAttribute('data-theme');
+      themeToggle.textContent = '🌙 Theme';
+    } else {
+      document.documentElement.setAttribute('data-theme','light');
+      themeToggle.textContent = '🌤️ Theme';
+    }
+  });
+
+  // Contact form (fake send for demo)
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const status = document.getElementById('contactStatus');
+    if (!name || !email || !message) { status.textContent = 'Please fill all fields.'; return; }
+    status.textContent = 'Sending...';
+    setTimeout(() => { status.textContent = 'Message sent (demo). I will respond via the email you provided.'; document.getElementById('name').value=''; document.getElementById('email').value=''; document.getElementById('message').value=''; }, 900);
+  });
+
+  // Simple entrance animations trigger
+  document.querySelectorAll('.fade-in').forEach((el,i)=>{el.style.animationDelay=(i*80)+'ms'; el.classList.add('fade-in')});
+
+  // Accessibility: key\board shortcut D to download CV
+  window.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='d' && (e.ctrlKey||e.metaKey)) { e.preventDefault(); downloadCV(); } });
+
+  // Progressive enhancement: animate skill bars on visible
+  const bars = document.querySelectorAll('.bar > i');
+  function animateBars(){ bars.forEach(b=>{ const w = b.style.width; b.style.width='0%'; setTimeout(()=>b.style.width = w,60) }); }
+  // Run once after load
+  window.addEventListener('load', animateBars);
+
+  // Optional: theme styles when data-theme=light
+  const style = document.createElement('style'); style.textContent = `:root[data-theme='light']{ --bg-900:#f7fbff; --bg-800:#eef6ff; --panel:rgba(2,6,23,0.04); color:#071427 } :root[data-theme='light'] .card{background:#ffffff05}`; document.head.appendChild(style);
+</script>
+</body>
+</html>
